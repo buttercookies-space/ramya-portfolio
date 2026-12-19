@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramya R — Embedded & IoT Engineer</title>
+<meta name="description" content="Portfolio of Ramya R, ECE student building IoT, embedded and AI-powered hardware systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" aria-hidden="true"><pre id="bootText"></pre></div>
+
+<header class="nav">
+  <a href="#top" class="logo">R<span>/</span>R</a>
+  <nav>
+    <a href="#about">00 about</a>
+    <a href="#projects">01 modules</a>
+    <a href="#skills">02 bom</a>
+    <a href="#path">03 signal-chain</a>
+    <a href="#contact">04 uart</a>
+  </nav>
+  <div class="led-row" title="System status"><i class="led g"></i><i class="led a"></i><i class="led r"></i></div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="scope"></canvas>
+  <div class="hero-text">
+    <p class="mono tag">// ECE · Sri Eshwar College of Engineering · 2024–2028</p>
+    <h1>Ramya <span class="glitch" data-text="R">R</span></h1>
+    <p class="sub">I turn <b>signals</b> into <b>systems</b> — <span id="typed"></span><span class="cursor">▌</span></p>
+    <div class="cta">
+      <a class="btn" href="#projects">Inspect modules →</a>
+      <a class="btn ghost" href="#contact">Open UART</a>
+    </div>
+    <div class="readout mono">
+      <div>FREQ <b id="rFreq">2.0</b> Hz</div>
+      <div>AMP <b id="rAmp">0.60</b> V</div>
+      <div class="hint">move your cursor over the scope to tune the signal</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <h2><span>00</span> about.c</h2>
+  <div class="about-grid">
+    <pre class="code mono"><span class="k">#include</span> &lt;ramya.h&gt;
+
+<span class="k">typedef struct</span> {
+  <span class="t">char</span>  *name;      <span class="c">// "Ramya R"</span>
+  <span class="t">char</span>  *branch;    <span class="c">// "B.E. ECE"</span>
+  <span class="t">float</span> cgpa;       <span class="c">// 7.92 (till 5th sem)</span>
+  <span class="t">char</span>  *focus[3];  <span class="c">// IoT, Embedded, AI</span>
+} Engineer;
+
+<span class="t">int</span> <span class="f">main</span>(<span class="t">void</span>) {
+  <span class="f">build</span>(<span class="s">"hardware that senses"</span>);
+  <span class="f">build</span>(<span class="s">"firmware that decides"</span>);
+  <span class="f">build</span>(<span class="s">"dashboards that show"</span>);
+  <span class="k">return</span> 0;
+}</pre>
+    <div class="about-text">
+      <p>I'm an Electronics &amp; Communication Engineering student who loves the full stack of a device — from the sensor and the SPI bus, to the Wi-Fi packet, to the web dashboard you watch it on.</p>
+      <p>My recent builds span RFID access control, mmWave radar human detection, and an AI desk companion that listens, thinks and emotes on an OLED face.</p>
+      <div class="stats">
+        <div><b data-count="3">0</b><span>hardware projects</span></div>
+        <div><b data-count="4">0</b><span>MCU families</span></div>
+        <div><b data-count="2">0</b><span>NPTEL certs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="sec">
+  <h2><span>01</span> modules/</h2>
+  <p class="lead mono">Each project is packaged as an IC. Hover a chip to power it up.</p>
+  <div class="chips">
+
+    <article class="chip" tabindex="0">
+      <div class="pins l"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="notch"></div>
+        <span class="mono part">U1 · 2026</span>
+        <h3>RFID Smart Door Access</h3>
+        <p>IoT door-lock using <b>PSoC 4100S Plus</b> and RFID-RC522 for secure card authentication, servo-driven locking and ESP32 wireless link. A real-time web dashboard logs door status, access history and authorized vs unauthorized attempts.</p>
+        <ul class="tags mono"><li>PSoC 4100S</li><li>ESP32</li><li>RC522</li><li>SPI</li><li>UART</li><li>PWM</li><li>JavaScript</li></ul>
+      </div>
+      <div class="pins r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+
+    <article class="chip" tabindex="0">
+      <div class="pins l"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="notch"></div>
+        <span class="mono part">U2 · 2026</span>
+        <h3>NOVA — AI Desk Companion</h3>
+        <p>A smart student-desk assistant on <b>ESP32</b>. Whisper speech-to-text, touch-controlled interaction and AI-driven replies shown on an OLED with dynamic emotional expressions.</p>
+        <ul class="tags mono"><li>ESP32</li><li>OpenAI Whisper</li><li>FastAPI</li><li>OLED</li><li>MAX4466</li><li>I2C</li><li>ADC</li></ul>
+      </div>
+      <div class="pins r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+
+    <article class="chip" tabindex="0">
+      <div class="pins l"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="body">
+        <div class="notch"></div>
+        <span class="mono part">U3 · 2026</span>
+        <h3>VitalRescue — Radar Human Detection</h3>
+        <p>Real-time human presence detection with ESP32 and <b>LD2410C mmWave radar</b>. Signal filtering and stability checks cut false positives; a WebSocket dashboard streams presence, distance and radar energy live.</p>
+        <ul class="tags mono"><li>ESP32</li><li>LD2410C</li><li>WebSockets</li><li>Embedded C</li><li>HTML/CSS/JS</li></ul>
+      </div>
+      <div class="pins r"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="skills" class="sec">
+  <h2><span>02</span> bill_of_materials</h2>
+  <div class="bom">
+    <div class="bom-row"><span class="ref mono">LANG</span><div class="parts"><em>C</em><em>Java</em><em>Python</em><em>JavaScript</em></div></div>
+    <div class="bom-row"><span class="ref mono">MCU</span><div class="parts"><em>8051</em><em>Arduino Uno</em><em>ESP32</em><em>STM32 F103C6T6</em></div></div>
+    <div class="bom-row"><span class="ref mono">TOOLS</span><div class="parts"><em>Arduino IDE</em><em>STM32CubeIDE</em><em>VS Code</em><em>GitHub</em></div></div>
+    <div class="bom-row"><span class="ref mono">WEB</span><div class="parts"><em>HTML5</em><em>CSS3</em><em>React.js</em><em>Vite</em><em>Tailwind CSS</em><em>Node.js</em><em>Express.js</em><em>MongoDB Atlas</em></div></div>
+    <div class="bom-row"><span class="ref mono">PROTO</span><div class="parts"><em>SPI</em><em>I2C</em><em>UART</em><em>PWM</em><em>ADC</em><em>WebSockets</em><em>Wi-Fi</em></div></div>
+  </div>
+</section>
+
+<section id="path" class="sec">
+  <h2><span>03</span> signal_chain</h2>
+  <div class="chain">
+    <div class="node"><b>2021–22</b><h4>SSLC · 86.1%</h4><p>Maharishi Vidya Mandir CBSE School</p></div>
+    <div class="node"><b>2023–24</b><h4>HSC · 84%</h4><p>Maharishi Vidya Mandir CBSE School</p></div>
+    <div class="node live"><b>2024–28</b><h4>B.E. ECE · 7.92</h4><p>Sri Eshwar College of Engineering (till 5th sem)</p></div>
+    <div class="node"><b>2026</b><h4>NPTEL</h4><p>Design Thinking – A Primer<br>Computer Architecture &amp; Organization</p></div>
+  </div>
+</section>
+
+<section id="contact" class="sec">
+  <h2><span>04</span> uart_terminal</h2>
+  <div class="term mono" id="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>/dev/ttyUSB0 · 115200 8N1</span></div>
+    <div class="term-body" id="termBody">
+      <div>Welcome. Type <b>help</b> and press Enter.</div>
+    </div>
+    <div class="term-in"><span>ramya@portfolio:~$</span><input id="termInput" autocomplete="off" spellcheck="false" aria-label="terminal input"></div>
+  </div>
+  <div class="links">
+    <a class="btn" href="mailto:ramyarajamani2409@gmail.com">Email</a>
+    <a class="btn ghost" href="tel:+919500485623">+91 95004 85623</a>
+    <a class="btn ghost" href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/YOUR-LINKEDIN-ID" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer><span class="mono">© 2026 Ramya R · hand-routed, no frameworks · <span id="clock"></span></span></footer>
+<script src="script.js"></script>
+</body>
+</html>
